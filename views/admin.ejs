@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Studio 375 Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-light: #111111;
+      --bg-card: #1a1a1a;
+      --text: #f5f5f5;
+      --text-muted: #888888;
+      --text-dim: #555555;
+      --accent: #c9a96e;
+      --accent-hover: #d4b87a;
+      --border: #222222;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --font: 'Inter', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Login */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      z-index: 1000;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .login-subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .login-input {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .login-input:focus { border-color: var(--accent); }
+    .login-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .login-btn:hover { background: var(--accent-hover); }
+    .login-error {
+      color: var(--danger);
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+    .login-error.show { display: block; }
+
+    /* Admin Layout */
+    .admin-layout {
+      display: none;
+      min-height: 100vh;
+    }
+    .admin-layout.active { display: flex; }
+
+    .sidebar {
+      width: 260px;
+      background: var(--bg-light);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--accent);
+    }
+    .sidebar-nav {
+      list-style: none;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.25rem;
+    }
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .sidebar-nav a.active { color: var(--accent); }
+
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .page-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
+    .btn-sm { padding: 0.4rem 0.875rem; font-size: 0.8rem; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .form-input, .form-textarea, .form-select {
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--accent);
+    }
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th, .data-table td {
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .data-table tr:hover { background: rgba(201, 169, 110, 0.03); }
+    .data-table td { color: var(--text); }
+
+    /* Messages */
+    .alert {
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-success {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* Tabs */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 600; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body { padding: 1.5rem; }
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* Image preview */
+    .image-preview {
+      width: 100%;
+      max-width: 200px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main-content { margin-left: 0; padding: 1rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-box">
+      <h1 class="login-title">Admin Panel</h1>
+      <p class="login-subtitle">Enter your password to access the dashboard</p>
+      <input type="password" class="login-input" id="login-password" placeholder="Password" id="login-password-input">
+      <button class="login-btn" id="login-btn">Sign In</button>
+      <p class="login-error" id="login-error">Invalid password</p>
+    </div>
+  </div>
+
+  <!-- Admin Layout -->
+  <div class="admin-layout" id="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Studio Admin</div>
+      <ul class="sidebar-nav">
+        <li><a class="active" data-tab="dashboard" data-tab="dashboard" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a></li>
+        <li><a data-tab="hero" data-tab="hero" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Hero Section
+        </a></li>
+        <li><a data-tab="about" data-tab="about" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          About Section
+        </a></li>
+        <li><a data-tab="services" data-tab="services" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Services
+        </a></li>
+        <li><a data-tab="projects" data-tab="projects" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Projects
+        </a></li>
+        <li><a data-tab="awards" data-tab="awards" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          Awards
+        </a></li>
+        <li><a data-tab="contact" data-tab="contact" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Info
+        </a></li>
+        <li><a data-tab="messages" data-tab="messages" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Messages
+        </a></li>
+        <li><a data-tab="settings" data-tab="settings" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.67 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.67a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a></li>
+        <li style="margin-top: 2rem;"><a id="logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <!-- Dashboard -->
+      <div class="tab-content active" id="tab-dashboard">
+        <div class="page-header">
+          <h1 class="page-title">Dashboard</h1>
+          <a href="/" target="_blank" class="btn btn-secondary">View Site</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-services">0</div>
+            <div class="stat-label">Services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-projects">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-awards">0</div>
+            <div class="stat-label">Awards</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-messages">0</div>
+            <div class="stat-label">Messages</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Quick Actions</div>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-tab="hero" class="nav-link">Edit Hero</button>
+            <button class="btn btn-primary" data-tab="about" class="nav-link">Edit About</button>
+            <button class="btn btn-primary" data-tab="projects" class="nav-link">Add Project</button>
+            <button class="btn btn-primary" data-tab="services" class="nav-link">Manage Services</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="tab-content" id="tab-hero">
+        <div class="page-header">
+          <h1 class="page-title">Hero Section</h1>
+          <button class="btn btn-primary" onclick="saveHero()">Save Changes</button>
+        </div>
+        <div class="alert alert-success" id="hero-alert"></div>
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Headline</label>
+              <input type="text" class="form-input" id="hero-headline-input" placeholder="The creative studio you've been eager to meet.">
+              <span class="form-hint">Use &lt;em&gt; tags for italic emphasis. Words to scramble: comma-separated</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Scramble Words</label>
+              <input type="text" class="form-input" id="hero-scramble-words" placeholder="creative,meet">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtitle Line 1</label>
+              <input type="text" class="form-input" id="hero-subtitle-1" placeholder="Based in Your City">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtitle Line 2</label>
+              <input type="text" class="form-input" id="hero-subtitle-2" placeholder="available worldwide">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtitle Line 3</label>
+              <input type="text" class="form-input" id="hero-subtitle-3" placeholder="">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subtitle Scramble Words</label>
+              <input type="text" class="form-input" id="hero-subtitle-scramble" placeholder="Your City">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea" id="hero-description-input" placeholder="Short description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CTA Text</label>
+              <input type="text" class="form-input" id="hero-cta-text" placeholder="Get in Touch">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CTA Link</label>
+              <input type="text" class="form-input" id="hero-cta-link" placeholder="#contact">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="tab-content" id="tab-about">
+        <div class="page-header">
+          <h1 class="page-title">About Section</h1>
+          <button class="btn btn-primary" onclick="saveAbout()">Save Changes</button>
+        </div>
+        <div class="alert alert-success" id="about-alert"></div>
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-input" id="about-title-input" placeholder="We are Studio YourName...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Scramble Word</label>
+              <input type="text" class="form-input" id="about-scramble-word" placeholder="YourName">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea" id="about-description-input" placeholder="Full description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input type="text" class="form-input" id="about-location-input" placeholder="Your City, Country">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Availability</label>
+              <input type="text" class="form-input" id="about-availability-input" placeholder="Available Worldwide">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="tab-content" id="tab-services">
+        <div class="page-header">
+          <h1 class="page-title">Services</h1>
+          <button class="btn btn-primary" onclick="openServiceModal()">Add Service</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Icon</th><th>Order</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="services-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="tab-content" id="tab-projects">
+        <div class="page-header">
+          <h1 class="page-title">Projects</h1>
+          <button class="btn btn-primary" onclick="openProjectModal()">Add Project</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Image</th><th>Title</th><th>Category</th><th>Order</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="projects-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Awards -->
+      <div class="tab-content" id="tab-awards">
+        <div class="page-header">
+          <h1 class="page-title">Awards</h1>
+          <button class="btn btn-primary" onclick="openAwardModal()">Add Award</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Platform</th><th>Recognition</th><th>Project</th><th>Year</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="awards-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="tab-content" id="tab-contact">
+        <div class="page-header">
+          <h1 class="page-title">Contact Information</h1>
+          <button class="btn btn-primary" onclick="saveContact()">Save Changes</button>
+        </div>
+        <div class="alert alert-success" id="contact-alert"></div>
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="contact-email-input" placeholder="hello@yourstudio.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-input" id="contact-phone-input" placeholder="+1 234 567 890">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Address</label>
+              <input type="text" class="form-input" id="contact-address-input" placeholder="123 Creative Street, Your City, Country">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Instagram URL</label>
+              <input type="url" class="form-input" id="social-instagram" placeholder="https://instagram.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Twitter URL</label>
+              <input type="url" class="form-input" id="social-twitter" placeholder="https://twitter.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="url" class="form-input" id="social-linkedin" placeholder="https://linkedin.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dribbble URL</label>
+              <input type="url" class="form-input" id="social-dribbble" placeholder="https://dribbble.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">GitHub URL</label>
+              <input type="url" class="form-input" id="social-github" placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Behance URL</label>
+              <input type="url" class="form-input" id="social-behance" placeholder="https://behance.net/...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="tab-content" id="tab-messages">
+        <div class="page-header">
+          <h1 class="page-title">Contact Messages</h1>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="messages-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="tab-content" id="tab-settings">
+        <div class="page-header">
+          <h1 class="page-title">Site Settings</h1>
+          <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+        <div class="alert alert-success" id="settings-alert"></div>
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Site Title</label>
+              <input type="text" class="form-input" id="setting-site-title" placeholder="Your Studio | Creative Agency">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Studio Name</label>
+              <input type="text" class="form-input" id="setting-studio-name" placeholder="YourName">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Meta Description</label>
+              <textarea class="form-textarea" id="setting-meta-desc" placeholder="Site description for SEO..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Service Modal -->
+  <div class="modal-overlay" id="service-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="service-modal-title">Add Service</span>
+        <button class="modal-close" onclick="closeModal('service-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="service-id">
+        <div class="form-group">
+          <label class="form-label">Service Name</label>
+          <input type="text" class="form-input" id="service-name" placeholder="e.g. Web Design">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon</label>
+          <select class="form-select" id="service-icon">
+            <option value="palette">Palette (Brand Identity)</option>
+            <option value="brush">Brush (Graphic Design)</option>
+            <option value="monitor">Monitor (Web Design)</option>
+            <option value="box">Box (Packaging)</option>
+            <option value="users">Users (UX)</option>
+            <option value="layout">Layout (UI)</option>
+            <option value="compass">Compass (Art Direction)</option>
+            <option value="shapes">Shapes (Iconography)</option>
+            <option value="pen-tool">Pen Tool (Illustration)</option>
+            <option value="cube">Cube (3D)</option>
+            <option value="code">Code (Front-end)</option>
+            <option value="server">Server (Back-end)</option>
+            <option value="shopping-cart">Shopping Cart (E-commerce)</option>
+            <option value="book-open">Book Open (Publishing)</option>
+            <option value="cloud">Cloud (Cloud Software)</option>
+            <option value="smartphone">Smartphone (App)</option>
+            <option value="trending-up">Trending Up (Marketing)</option>
+            <option value="mail">Mail (Email Marketing)</option>
+            <option value="share-2">Share (Social Media)</option>
+            <option value="target">Target (Advertising)</option>
+            <option value="message-circle">Message (Strategy)</option>
+            <option value="camera">Camera (Photo)</option>
+            <option value="video">Video (Video)</option>
+            <option value="type">Type (Editorial)</option>
+            <option value="search">Search (SEO)</option>
+            <option value="star">Star (General)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Order Index</label>
+          <input type="number" class="form-input" id="service-order" value="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('service-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveService()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="project-modal-title">Add Project</span>
+        <button class="modal-close" onclick="closeModal('project-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="project-id">
+        <div class="form-group">
+          <label class="form-label">Project Title</label>
+          <input type="text" class="form-input" id="project-title" placeholder="Project name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <input type="text" class="form-input" id="project-category" placeholder="e.g. Branding, Web Design">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <input type="file" class="form-input" id="project-image-file" accept="image/*">
+          <img class="image-preview" id="project-image-preview" style="display:none;">
+          <span class="form-hint">Or enter image URL:</span>
+          <input type="text" class="form-input" id="project-image-url" placeholder="/images/project.jpg">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="project-description" placeholder="Short description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Link</label>
+          <input type="text" class="form-input" id="project-link" placeholder="# or https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Order Index</label>
+          <input type="number" class="form-input" id="project-order" value="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('project-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProject()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Award Modal -->
+  <div class="modal-overlay" id="award-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="award-modal-title">Add Award</span>
+        <button class="modal-close" onclick="closeModal('award-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="award-id">
+        <div class="form-group">
+          <label class="form-label">Platform</label>
+          <input type="text" class="form-input" id="award-platform" placeholder="e.g. Awwwards">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recognition</label>
+          <input type="text" class="form-input" id="award-recognition" placeholder="e.g. Site of the Day">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project</label>
+          <input type="text" class="form-input" id="award-project" placeholder="Project name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Year</label>
+          <input type="text" class="form-input" id="award-year" placeholder="2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Order Index</label>
+          <input type="number" class="form-input" id="award-order" value="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('award-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAward()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let authToken = localStorage.getItem('admin_token');
+    let siteData = null;
+
+    // Check auth on load
+    if (authToken) {
+      showAdmin();
+      loadData();
+    }
+
+    async function login() {
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      if (!password) {
+        errorEl.textContent = 'Please enter a password';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      try {
+        console.log('Attempting login...');
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+
+        console.log('Response status:', res.status);
+        const data = await res.json();
+        console.log('Response data:', data);
+
+        if (res.ok) {
+          authToken = data.token;
+          localStorage.setItem('admin_token', authToken);
+          errorEl.classList.remove('show');
+          showAdmin();
+          loadData();
+        } else {
+          errorEl.textContent = data.error || 'Invalid password';
+          errorEl.classList.add('show');
+        }
+      } catch (e) {
+        console.error('Login error:', e);
+        errorEl.textContent = 'Network error. Is the server running?';
+        errorEl.classList.add('show');
+      }
+    }
+
+    function logout() {
+      authToken = null;
+      localStorage.removeItem('admin_token');
+      location.reload();
+    }
+
+    function showAdmin() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-layout').classList.add('active');
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('/api/site-data');
+        siteData = await res.json();
+        populateForms();
+        renderTables();
+      } catch (e) {
+        console.error('Failed to load data', e);
+      }
+    }
+
+    function populateForms() {
+      if (!siteData) return;
+
+      // Hero
+      if (siteData.hero) {
+        document.getElementById('hero-headline-input').value = siteData.hero.headline || '';
+        document.getElementById('hero-scramble-words').value = siteData.hero.headline_scramble_words || '';
+        document.getElementById('hero-subtitle-1').value = siteData.hero.subtitle_line1 || '';
+        document.getElementById('hero-subtitle-2').value = siteData.hero.subtitle_line2 || '';
+        document.getElementById('hero-subtitle-3').value = siteData.hero.subtitle_line3 || '';
+        document.getElementById('hero-subtitle-scramble').value = siteData.hero.subtitle_scramble_words || '';
+        document.getElementById('hero-description-input').value = siteData.hero.description || '';
+        document.getElementById('hero-cta-text').value = siteData.hero.cta_text || '';
+        document.getElementById('hero-cta-link').value = siteData.hero.cta_link || '';
+      }
+
+      // About
+      if (siteData.about) {
+        document.getElementById('about-title-input').value = siteData.about.title || '';
+        document.getElementById('about-scramble-word').value = siteData.about.title_scramble_word || '';
+        document.getElementById('about-description-input').value = siteData.about.description || '';
+        document.getElementById('about-location-input').value = siteData.about.location || '';
+        document.getElementById('about-availability-input').value = siteData.about.availability || '';
+      }
+
+      // Contact
+      if (siteData.contact) {
+        document.getElementById('contact-email-input').value = siteData.contact.email || '';
+        document.getElementById('contact-phone-input').value = siteData.contact.phone || '';
+        document.getElementById('contact-address-input').value = siteData.contact.address || '';
+        if (siteData.contact.social_links) {
+          const socials = typeof siteData.contact.social_links === 'string' 
+            ? JSON.parse(siteData.contact.social_links) 
+            : siteData.contact.social_links;
+          document.getElementById('social-instagram').value = socials.instagram || '';
+          document.getElementById('social-twitter').value = socials.twitter || '';
+          document.getElementById('social-linkedin').value = socials.linkedin || '';
+          document.getElementById('social-dribbble').value = socials.dribbble || '';
+          document.getElementById('social-github').value = socials.github || '';
+          document.getElementById('social-behance').value = socials.behance || '';
+        }
+      }
+
+      // Settings
+      if (siteData.settings) {
+        document.getElementById('setting-site-title').value = siteData.settings.site_title || '';
+        document.getElementById('setting-studio-name').value = siteData.settings.studio_name || '';
+        document.getElementById('setting-meta-desc').value = siteData.settings.meta_description || '';
+      }
+
+      // Stats
+      document.getElementById('stat-services').textContent = siteData.services?.length || 0;
+      document.getElementById('stat-projects').textContent = siteData.projects?.length || 0;
+      document.getElementById('stat-awards').textContent = siteData.awards?.length || 0;
+      loadMessagesCount();
+    }
+
+    async function loadMessagesCount() {
+      try {
+        const res = await fetch('/api/messages', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const messages = await res.json();
+        document.getElementById('stat-messages').textContent = messages.length || 0;
+      } catch (e) {}
+    }
+
+    function renderTables() {
+      renderServicesTable();
+      renderProjectsTable();
+      renderAwardsTable();
+      renderMessagesTable();
+    }
+
+    function renderServicesTable() {
+      const tbody = document.getElementById('services-table-body');
+      if (!siteData.services) return;
+      tbody.innerHTML = siteData.services.map(s => 
+        '<tr><td>' + s.name + '</td><td>' + s.icon + '</td><td>' + s.order_index + '</td><td>' +
+        '<button class="btn btn-sm btn-secondary" onclick="editService(' + s.id + ')">Edit</button> ' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteService(' + s.id + ')">Delete</button></td></tr>'
+      ).join('');
+    }
+
+    function renderProjectsTable() {
+      const tbody = document.getElementById('projects-table-body');
+      if (!siteData.projects) return;
+      tbody.innerHTML = siteData.projects.map(p => 
+        '<tr><td><img src="' + p.image + '" style="width:60px;height:45px;object-fit:cover;border-radius:4px;"></td>' +
+        '<td>' + p.title + '</td><td>' + (p.category || '') + '</td><td>' + p.order_index + '</td><td>' +
+        '<button class="btn btn-sm btn-secondary" onclick="editProject(' + p.id + ')">Edit</button> ' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteProject(' + p.id + ')">Delete</button></td></tr>'
+      ).join('');
+    }
+
+    function renderAwardsTable() {
+      const tbody = document.getElementById('awards-table-body');
+      if (!siteData.awards) return;
+      tbody.innerHTML = siteData.awards.map(a => 
+        '<tr><td>' + a.platform + '</td><td>' + a.recognition + '</td><td>' + a.project + '</td><td>' + a.year + '</td><td>' +
+        '<button class="btn btn-sm btn-secondary" onclick="editAward(' + a.id + ')">Edit</button> ' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteAward(' + a.id + ')">Delete</button></td></tr>'
+      ).join('');
+    }
+
+    async function renderMessagesTable() {
+      const tbody = document.getElementById('messages-table-body');
+      try {
+        const res = await fetch('/api/messages', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const messages = await res.json();
+        tbody.innerHTML = messages.map(m => 
+          '<tr style="' + (m.is_read ? '' : 'background:rgba(201,169,110,0.05);') + '">' +
+          '<td>' + m.name + '</td><td>' + m.email + '</td><td>' + (m.subject || '-') + '</td>' +
+          '<td>' + m.message.substring(0, 50) + '...</td><td>' + new Date(m.created_at).toLocaleDateString() + '</td><td>' +
+          '<button class="btn btn-sm btn-secondary" onclick="markRead(' + m.id + ')">Mark Read</button> ' +
+          '<button class="btn btn-sm btn-danger" onclick="deleteMessage(' + m.id + ')">Delete</button></td></tr>'
+        ).join('');
+      } catch (e) {}
+    }
+
+    // Tab switching
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.sidebar-nav a').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+      if (tab === 'messages') renderMessagesTable();
+    }
+
+    // API helpers
+    async function apiPut(url, data) {
+      return fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+        body: JSON.stringify(data)
+      });
+    }
+    async function apiPost(url, data) {
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+        body: JSON.stringify(data)
+      });
+    }
+    async function apiDelete(url) {
+      return fetch(url, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + authToken }
+      });
+    }
+
+    // Save functions
+    async function saveHero() {
+      const data = {
+        headline: document.getElementById('hero-headline-input').value,
+        headline_scramble_words: document.getElementById('hero-scramble-words').value,
+        subtitle_line1: document.getElementById('hero-subtitle-1').value,
+        subtitle_line2: document.getElementById('hero-subtitle-2').value,
+        subtitle_line3: document.getElementById('hero-subtitle-3').value,
+        subtitle_scramble_words: document.getElementById('hero-subtitle-scramble').value,
+        description: document.getElementById('hero-description-input').value,
+        cta_text: document.getElementById('hero-cta-text').value,
+        cta_link: document.getElementById('hero-cta-link').value
+      };
+      const res = await apiPut('/api/hero', data);
+      showAlert('hero-alert', res.ok ? 'Hero section saved!' : 'Error saving hero');
+      if (res.ok) loadData();
+    }
+
+    async function saveAbout() {
+      const data = {
+        title: document.getElementById('about-title-input').value,
+        title_scramble_word: document.getElementById('about-scramble-word').value,
+        description: document.getElementById('about-description-input').value,
+        location: document.getElementById('about-location-input').value,
+        availability: document.getElementById('about-availability-input').value
+      };
+      const res = await apiPut('/api/about', data);
+      showAlert('about-alert', res.ok ? 'About section saved!' : 'Error saving about');
+      if (res.ok) loadData();
+    }
+
+    async function saveContact() {
+      const data = {
+        email: document.getElementById('contact-email-input').value,
+        phone: document.getElementById('contact-phone-input').value,
+        address: document.getElementById('contact-address-input').value,
+        social_links: {
+          instagram: document.getElementById('social-instagram').value,
+          twitter: document.getElementById('social-twitter').value,
+          linkedin: document.getElementById('social-linkedin').value,
+          dribbble: document.getElementById('social-dribbble').value,
+          github: document.getElementById('social-github').value,
+          behance: document.getElementById('social-behance').value
+        }
+      };
+      const res = await apiPut('/api/contact', data);
+      showAlert('contact-alert', res.ok ? 'Contact info saved!' : 'Error saving contact');
+      if (res.ok) loadData();
+    }
+
+    async function saveSettings() {
+      await apiPut('/api/settings', { key: 'site_title', value: document.getElementById('setting-site-title').value });
+      await apiPut('/api/settings', { key: 'studio_name', value: document.getElementById('setting-studio-name').value });
+      await apiPut('/api/settings', { key: 'meta_description', value: document.getElementById('setting-meta-desc').value });
+      showAlert('settings-alert', 'Settings saved!');
+      loadData();
+    }
+
+    // Service CRUD
+    function openServiceModal(id) {
+      document.getElementById('service-modal-title').textContent = id ? 'Edit Service' : 'Add Service';
+      document.getElementById('service-id').value = id || '';
+      if (id && siteData.services) {
+        const s = siteData.services.find(x => x.id === id);
+        if (s) {
+          document.getElementById('service-name').value = s.name;
+          document.getElementById('service-icon').value = s.icon;
+          document.getElementById('service-order').value = s.order_index;
+        }
+      } else {
+        document.getElementById('service-name').value = '';
+        document.getElementById('service-icon').value = 'star';
+        document.getElementById('service-order').value = '0';
+      }
+      document.getElementById('service-modal').classList.add('active');
+    }
+    async function saveService() {
+      const id = document.getElementById('service-id').value;
+      const data = {
+        name: document.getElementById('service-name').value,
+        icon: document.getElementById('service-icon').value,
+        order_index: parseInt(document.getElementById('service-order').value) || 0
+      };
+      const res = id 
+        ? await apiPut('/api/services/' + id, data)
+        : await apiPost('/api/services', data);
+      closeModal('service-modal');
+      if (res.ok) loadData();
+    }
+    async function deleteService(id) {
+      if (!confirm('Delete this service?')) return;
+      await apiDelete('/api/services/' + id);
+      loadData();
+    }
+    function editService(id) { openServiceModal(id); }
+
+    // Project CRUD
+    function openProjectModal(id) {
+      document.getElementById('project-modal-title').textContent = id ? 'Edit Project' : 'Add Project';
+      document.getElementById('project-id').value = id || '';
+      document.getElementById('project-image-preview').style.display = 'none';
+      if (id && siteData.projects) {
+        const p = siteData.projects.find(x => x.id === id);
+        if (p) {
+          document.getElementById('project-title').value = p.title;
+          document.getElementById('project-category').value = p.category || '';
+          document.getElementById('project-image-url').value = p.image || '';
+          document.getElementById('project-description').value = p.description || '';
+          document.getElementById('project-link').value = p.link || '';
+          document.getElementById('project-order').value = p.order_index;
+        }
+      } else {
+        document.getElementById('project-title').value = '';
+        document.getElementById('project-category').value = '';
+        document.getElementById('project-image-url').value = '';
+        document.getElementById('project-description').value = '';
+        document.getElementById('project-link').value = '';
+        document.getElementById('project-order').value = '0';
+      }
+      document.getElementById('project-modal').classList.add('active');
+    }
+    async function saveProject() {
+      const id = document.getElementById('project-id').value;
+      const fileInput = document.getElementById('project-image-file');
+      const formData = new FormData();
+      formData.append('title', document.getElementById('project-title').value);
+      formData.append('category', document.getElementById('project-category').value);
+      formData.append('description', document.getElementById('project-description').value);
+      formData.append('link', document.getElementById('project-link').value);
+      formData.append('order_index', document.getElementById('project-order').value);
+      if (fileInput.files[0]) formData.append('image', fileInput.files[0]);
+      else formData.append('image', document.getElementById('project-image-url').value);
+
+      const res = await fetch(id ? '/api/projects/' + id : '/api/projects', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Authorization': 'Bearer ' + authToken },
+        body: formData
+      });
+      closeModal('project-modal');
+      if (res.ok) loadData();
+    }
+    async function deleteProject(id) {
+      if (!confirm('Delete this project?')) return;
+      await apiDelete('/api/projects/' + id);
+      loadData();
+    }
+    function editProject(id) { openProjectModal(id); }
+
+    // Award CRUD
+    function openAwardModal(id) {
+      document.getElementById('award-modal-title').textContent = id ? 'Edit Award' : 'Add Award';
+      document.getElementById('award-id').value = id || '';
+      if (id && siteData.awards) {
+        const a = siteData.awards.find(x => x.id === id);
+        if (a) {
+          document.getElementById('award-platform').value = a.platform;
+          document.getElementById('award-recognition').value = a.recognition;
+          document.getElementById('award-project').value = a.project;
+          document.getElementById('award-year').value = a.year;
+          document.getElementById('award-order').value = a.order_index;
+        }
+      } else {
+        document.getElementById('award-platform').value = '';
+        document.getElementById('award-recognition').value = '';
+        document.getElementById('award-project').value = '';
+        document.getElementById('award-year').value = '';
+        document.getElementById('award-order').value = '0';
+      }
+      document.getElementById('award-modal').classList.add('active');
+    }
+    async function saveAward() {
+      const id = document.getElementById('award-id').value;
+      const data = {
+        platform: document.getElementById('award-platform').value,
+        recognition: document.getElementById('award-recognition').value,
+        project: document.getElementById('award-project').value,
+        year: document.getElementById('award-year').value,
+        order_index: parseInt(document.getElementById('award-order').value) || 0
+      };
+      const res = id 
+        ? await apiPut('/api/awards/' + id, data)
+        : await apiPost('/api/awards', data);
+      closeModal('award-modal');
+      if (res.ok) loadData();
+    }
+    async function deleteAward(id) {
+      if (!confirm('Delete this award?')) return;
+      await apiDelete('/api/awards/' + id);
+      loadData();
+    }
+    function editAward(id) { openAwardModal(id); }
+
+    // Messages
+    async function markRead(id) {
+      await fetch('/api/messages/' + id + '/read', {
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + authToken }
+      });
+      renderMessagesTable();
+      loadMessagesCount();
+    }
+    async function deleteMessage(id) {
+      if (!confirm('Delete this message?')) return;
+      await apiDelete('/api/messages/' + id);
+      renderMessagesTable();
+      loadMessagesCount();
+    }
+
+    // Modal helpers
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+    function showAlert(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    // Setup event listeners for login
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginBtn = document.getElementById('login-btn');
+      const loginInput = document.getElementById('login-password-input');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      if (loginBtn) {
+        loginBtn.addEventListener('click', login);
+      }
+
+      if (loginInput) {
+        loginInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') login();
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', logout);
+      }
+
+      // Setup sidebar navigation
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tab = link.getAttribute('data-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

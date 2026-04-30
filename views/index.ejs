@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Your Studio | Creative Agency</title>
+  <meta name="description" content="A creative studio specializing in design, development, and digital experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-text">
+      <span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span>
+    </div>
+  </div>
+
+  <div class="custom-cursor" id="cursor"></div>
+
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo" id="nav-logo">Studio <span>YourName</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#featured">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta" id="nav-cta">Let's Talk</a>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline" id="hero-headline">
+        The <em data-scramble>creative</em> studio you've been eager to <em data-scramble>meet</em>.
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        Based in <em>Your City</em><br>available worldwide
+      </p>
+      <p class="hero-description" id="hero-description">
+        We create stunning digital experiences that captivate and convert. From branding to development, we bring your vision to life.
+      </p>
+      <a href="#contact" class="hero-cta" id="hero-cta">
+        Get in Touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-content">
+      <h2 class="about-title reveal" id="about-title">
+        We are Studio <em>YourName</em>, a creative agency based in <em>YourCity</em>.
+      </h2>
+      <p class="about-description reveal reveal-delay-1" id="about-description">
+        We create websites, branding, graphics, and digital marketing solutions. We support businesses in building and managing their online identity, handling comprehensive communication projects across various industries.
+      </p>
+      <div class="about-meta reveal reveal-delay-2" id="about-meta">
+        <div class="about-meta-item">
+          <span class="about-meta-label">Location</span>
+          <span class="about-meta-value" id="about-location">Your City, Country</span>
+        </div>
+        <div class="about-meta-item">
+          <span class="about-meta-label">Availability</span>
+          <span class="about-meta-value" id="about-availability">Available Worldwide</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" id="featured">
+    <div class="featured-header">
+      <div>
+        <h2 class="featured-title reveal">Featured</h2>
+        <p class="featured-subtitle reveal reveal-delay-1">Selected works that showcase our creative approach.</p>
+      </div>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="services-content">
+      <div class="services-header">
+        <h2 class="services-title reveal">Services</h2>
+        <p class="services-subtitle reveal reveal-delay-1">We work with brands on a broad range of design and development services.</p>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <section class="awards" id="awards">
+    <div class="awards-content">
+      <h2 class="awards-title reveal">Awards</h2>
+      <table class="awards-table reveal reveal-delay-1">
+        <thead><tr><th>Platform</th><th>Recognition</th><th>Project</th><th>Year</th></tr></thead>
+        <tbody id="awards-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-content">
+      <div class="contact-left reveal">
+        <h2 class="contact-title">Let's create something amazing together.</h2>
+        <p class="contact-description">
+          Have a project in mind? We'd love to hear about it. Get in touch and let's discuss how we can help bring your vision to life.
+        </p>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-label">Email</div>
+            <a href="mailto:hello@yourstudio.com" class="contact-info-value" id="contact-email">hello@yourstudio.com</a>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Phone</div>
+            <a href="tel:+1234567890" class="contact-info-value" id="contact-phone">+1 234 567 890</a>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-label">Address</div>
+            <span class="contact-info-value" id="contact-address">123 Creative Street, Your City, Country</span>
+          </div>
+        </div>
+        <div class="contact-socials" id="contact-socials"></div>
+      </div>
+      <div class="contact-right reveal reveal-delay-1">
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <input type="text" class="form-input" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-input" name="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-input" name="subject" placeholder="Subject">
+          </div>
+          <div class="form-group">
+            <textarea class="form-input form-textarea" name="message" placeholder="Your Message" required></textarea>
+          </div>
+          <div class="form-message" id="form-message"></div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text" id="footer-text">&copy; 2026 Studio YourName. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#featured">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="/admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
